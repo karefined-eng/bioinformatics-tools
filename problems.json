@@ -1,0 +1,11 @@
+{
+  "dna": {
+    "id": "dna",
+    "title": "Counting DNA Nucleotides",
+    "description": "Given: A DNA string s of length at most 1000 nt.\nReturn: Four integers (separated by spaces) counting the respective number of times that the symbols 'A', 'C', 'G', and 'T' occur in s.",
+    "sample_input": "AGCTTTTCATTCTGACTGCAACGGGCAATATGTCTCTGTGTGGATTAAAAAAAGAGTGTCTGATAGCAGC",
+    "sample_output": "20 12 17 21",
+    "dataset_file": "rosalind_dna.txt",
+    "expected_output": "235 243 251 245"
+  }
+}
