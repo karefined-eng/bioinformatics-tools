@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
 .learn/
+.ipynb_checkpoints/
 ug-bioinformatics course bundle/
