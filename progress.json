@@ -1,3 +1,5 @@
 {
-  "dna": true
+  "dna": true,
+  "revc": true,
+  "gc": true
 }
