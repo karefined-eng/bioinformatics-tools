@@ -1,0 +1,54 @@
+from Bio import SeqIO
+from Bio.Seq import Seq
+from Bio.SeqRecord import SeqRecord
+import statistics
+
+# 1. Build mock 16S reads with guaranteed matching sequence & quality lengths
+seq1 = (
+    "GTGCCAGCMGCCGCGGTAAATTAGCTAGTAGGTGGGGTAACGGCTCACCTAGGCGACGATCCCTAGCTGGTCTGAG"
+    "AGGATGACCAGCCACACTGGAACTGAGACACGGTCCAGACTCCTACGGGAGGCAGCAGTGGGGAATATTGCACAAT"
+    "GGGCGCAAGCCTGATGCAGCCATGCCGCGTGTATGAAGAAGGCCTTCGGGTTGTAAAGTACTTTCAGCGGGGAGGA"
+    "AGGGAGTAAAGTTAATACCTTTGCTCATTGACGTTACCCGCAGAAGAAGCACCGGCTAACTCCGTGCCAGCAGCCG"
+)
+seq2 = (
+    "GTGCCAGCMGCCGCGGTAAATTAGCTAGTAGGTGGGGTAACGGCTCACCTAGGCGACGATCCCTAGCTGGTCTGAG"
+    "AGGATGACCAGCCACACTGGAACTGAGACACGGTCCAGACTCCTACGGGAGGCAGCAGTGGGGAATATTGCACAAT"
+    "GGGCGCAAGCCTGATGCAGCCATGCCGCGTGTATGAAGAAGGCCTTCGGGTTGTAAAGTACTTTCAGCGGGGAGGA"
+)
+seq3 = "GTGCCAGCMGCCGCGGTAAATTAGCTAGTAGGTGGGGTAACGGCTCACCT"
+
+mock_records = [
+    ("read_1_good_Ecoli_16S", seq1, "I" * len(seq1)),     # Phred Q40 (high quality)
+    ("read_2_low_quality_noise", seq2, "#" * len(seq2)),  # Phred Q2 (low quality)
+    ("read_3_short_fragment", seq3, "I" * len(seq3)),     # Too short (50 bp)
+]
+
+raw_file = "mock_16s_reads.fastq"
+clean_fasta = "clean_16s_reads.fasta"
+
+with open(raw_file, "w") as f:
+    for read_id, seq, qual in mock_records:
+        f.write(f"@{read_id}\n{seq}\n+\n{qual}\n")
+
+# 2. Filter reads (Phred >= 30 and length >= 200 bp) & trim 19 bp 515F primer
+primer_515F_len = 19
+passed_records = []
+
+print("--- Processing Raw 16S FASTQ Reads ---")
+for record in SeqIO.parse(raw_file, "fastq"):
+    avg_q = statistics.mean(record.letter_annotations["phred_quality"])
+    seq_len = len(record.seq)
+    print(f"ID: {record.id} | Length: {seq_len} bp | Mean Quality: Q{avg_q:.1f}")
+
+    if avg_q >= 30 and seq_len >= 200:
+        trimmed_seq = record.seq[primer_515F_len:]
+        passed_records.append(
+            SeqRecord(
+                trimmed_seq,
+                id=record.id,
+                description=f"trimmed_len={len(trimmed_seq)}bp mean_Q={avg_q:.1f}",
+            )
+        )
+
+SeqIO.write(passed_records, clean_fasta, "fasta")
+print(f"\nDone! {len(passed_records)} high-quality read(s) saved to '{clean_fasta}'.")

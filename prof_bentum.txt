@@ -1,0 +1,61 @@
+from Bio import Phylo
+from Bio.Seq import Seq
+from Bio.SeqRecord import SeqRecord
+from Bio.Align import MultipleSeqAlignment
+from Bio.Phylo.TreeConstruction import DistanceCalculator, DistanceTreeConstructor
+
+# 1. Build the 16S Neighbor-Joining tree (same 4 bacterial taxa)
+records = [
+    SeqRecord(Seq("GTGCCAGCAGCCGCGGTAATACGGAGGGTGCAAGCGTTAATCGGAATTACTGGGCGTAAAGCGCACGCAG"), id="E_coli"),
+    SeqRecord(Seq("GTGCCAGCAGCCGCGGTAATACGGAGGGTGCAAGCGTTAATCGGAATTACTGGGCGTAAAGCGCACGTAG"), id="Salmonella"),
+    SeqRecord(Seq("GTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTATCCGGAATTATTGGGCGTAAAGCGCGCGCAG"), id="Bacillus"),
+    SeqRecord(Seq("GTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGAATTATTGGGCGTAAAGCGCGCGTAG"), id="Staphylococcus"),
+]
+alignment = MultipleSeqAlignment(records)
+dm = DistanceCalculator("identity").get_distance(alignment)
+tree = DistanceTreeConstructor().nj(dm)
+
+for clade in tree.find_clades():
+    if not clade.is_terminal():
+        clade.name = ""
+
+Phylo.write(tree, "bacteria_16s_tree.nwk", "newick")
+
+# 2. Define microbiome metadata (Leaf ID -> Phylum, Hex Color, Relative Abundance %)
+metadata = {
+    "E_coli":         ("Proteobacteria", "#E63946", 42.5),
+    "Salmonella":     ("Proteobacteria", "#E63946", 18.0),
+    "Bacillus":       ("Firmicutes",     "#1D3557", 27.5),
+    "Staphylococcus": ("Firmicutes",     "#1D3557", 12.0),
+}
+
+# 3. Write iTOL DATASET_COLORSTRIP file (Phylum color bars + legend)
+with open("itol_colorstrip.txt", "w") as f:
+    f.write("DATASET_COLORSTRIP\n")
+    f.write("SEPARATOR TAB\n")
+    f.write("DATASET_LABEL\tPhylum_Classification\n")
+    f.write("COLOR\t#0F4C81\n")
+    f.write("LEGEND_TITLE\tBacterial Phylum\n")
+    f.write("LEGEND_SHAPES\t1\t1\n")
+    f.write("LEGEND_COLORS\t#E63946\t#1D3557\n")
+    f.write("LEGEND_LABELS\tProteobacteria\tFirmicutes\n")
+    f.write("DATA\n")
+    for leaf_id, (phylum, color, _) in metadata.items():
+        f.write(f"{leaf_id}\t{color}\t{phylum}\n")
+
+# 4. Write iTOL DATASET_SIMPLEBAR file (Relative Abundance % bar chart)
+with open("itol_abundance_bars.txt", "w") as f:
+    f.write("DATASET_SIMPLEBAR\n")
+    f.write("SEPARATOR TAB\n")
+    f.write("DATASET_LABEL\tRelative_Abundance_(%)\n")
+    f.write("COLOR\t#2A9D8F\n")
+    f.write("WIDTH\t150\n")
+    f.write("DATA\n")
+    for leaf_id, (_, _, abundance) in metadata.items():
+        f.write(f"{leaf_id}\t{abundance}\n")
+
+print("Generated 3 files:")
+print("  1. bacteria_16s_tree.nwk       -> Upload first at itol.embl.de/upload.cgi")
+print("  2. itol_colorstrip.txt         -> Drag & drop onto the open tree")
+print("  3. itol_abundance_bars.txt     -> Drag & drop onto the open tree")
+
