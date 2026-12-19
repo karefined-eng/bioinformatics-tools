@@ -1,0 +1,86 @@
+BIOINFORMATICS ABBREVIATIONS & ACRONYMS
+Course & Repository Reference (compiled from this repo's notes, scripts, and notebooks)
+========================================================================================
+
+--- Structural Biology & AlphaFold ---
+pLDDT     Predicted Local Distance Difference Test (AlphaFold per-residue confidence score, 0-100)
+PAE       Predicted Aligned Error (AlphaFold expected position error between residue pairs)
+PDB       Protein Data Bank (repository and file format for 3D macromolecular structures)
+
+--- Molecular Biology & Central Dogma ---
+DNA       Deoxyribonucleic Acid
+RNA       Ribonucleic Acid
+mRNA      Messenger RNA
+rRNA      Ribosomal RNA (e.g., 16S rRNA in bacteria, 18S rRNA in eukaryotes/Cryptosporidium)
+tRNA      Transfer RNA
+SSU       Small Subunit (e.g., SSU / 18S rRNA target gene in Cryptosporidium nested PCR)
+nt        Nucleotide
+bp        Base Pair(s)
+kb        Kilobase (1,000 bp)
+aa        Amino Acid
+A         Adenine
+T         Thymine (DNA)
+U         Uracil (RNA)
+G         Guanine
+C         Cytosine
+GC        Guanine-Cytosine (as in GC content / gc_fraction)
+5' / 3'   Five-prime / Three-prime ends of a nucleic acid strand
+
+--- Genetics, Variation & Editing ---
+SNP       Single Nucleotide Polymorphism
+Indel     Insertion or Deletion
+ORF       Open Reading Frame
+GWAS      Genome-Wide Association Study
+CRISPR    Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR-Cas9)
+
+--- PCR, Genotyping & Wet-Lab Terms ---
+PCR       Polymerase Chain Reaction
+RFLP      Restriction Fragment Length Polymorphism (e.g., PCR-RFLP with SspI / VspI)
+PCR-RFLP  Polymerase Chain Reaction - Restriction Fragment Length Polymorphism
+Ta        Annealing Temperature (e.g., 55 C in Kwansa-Bentum et al. 2019)
+Tm        Melting Temperature (e.g., Bio.SeqUtils.MeltingTemp.Tm_NN / Tm_Wallace)
+NN        Nearest-Neighbor (thermodynamic model used by Tm_NN)
+SSU-F1    Small Subunit Forward Primer 1 (primary nested PCR)
+SSU-R1    Small Subunit Reverse Primer 1 (primary nested PCR)
+SSU-F2    Small Subunit Forward Primer 2 (secondary nested PCR)
+SSU-R2    Small Subunit Reverse Primer 2 (secondary nested PCR)
+515F      Universal 16S rRNA forward primer (19 bp, trimmed in mock 16S pipeline)
+
+--- Sequencing, Quality & Alignment ---
+MSA       Multiple Sequence Alignment
+NW        Needleman-Wunsch (global pairwise alignment algorithm)
+SW        Smith-Waterman (local pairwise alignment algorithm)
+Phred / Q Phred Quality Score (base-calling accuracy score, e.g., Q30, Q40)
+BLAST     Basic Local Alignment Search Tool
+HMM       Hidden Markov Model (used by HMMER)
+HMMER     Sequence search tool based on profile Hidden Markov Models
+NCBI      National Center for Biotechnology Information
+EMBL      European Molecular Biology Laboratory (hosts iTOL at itol.embl.de)
+
+--- Phylogenetics & Visualization ---
+NJ        Neighbor-Joining (distance-based phylogenetic tree construction method)
+iTOL      Interactive Tree Of Life (web tool for annotating phylogenetic trees)
+nwk       Newick (standard text format for phylogenetic trees)
+
+--- Biological Databases & Resources ---
+GenBank   NCBI's annotated nucleotide sequence database and file format
+UniProt   Universal Protein Resource (protein sequence and functional database)
+ExPASy    Expert Protein Analysis System (SIB bioinformatics resource portal)
+KEGG      Kyoto Encyclopedia of Genes and Genomes (pathways database)
+PopGen    Population Genetics (Bio.PopGen module in Biopython)
+
+--- File Formats ---
+FASTA     Text-based sequence format (header line starting with '>', followed by sequence)
+FASTQ     Text-based sequence format including per-base quality scores (Phred)
+CSV       Comma-Separated Values
+HTML      HyperText Markup Language
+PNG       Portable Network Graphics
+
+--- Python / Computing Terms Used in This Repo ---
+REPL      Read-Eval-Print Loop (interactive Python '>>>' prompt)
+CLI       Command-Line Interface
+ID        Identifier (e.g., record.id in SeqRecord)
+I/O       Input / Output (e.g., Bio.SeqIO, Bio.SearchIO)
+API       Application Programming Interface
+URL       Uniform Resource Locator
+TOC       Table of Contents
