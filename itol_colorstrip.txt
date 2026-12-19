@@ -1,0 +1,13 @@
+DATASET_COLORSTRIP
+SEPARATOR TAB
+DATASET_LABEL	Phylum_Classification
+COLOR	#0F4C81
+LEGEND_TITLE	Bacterial Phylum
+LEGEND_SHAPES	1	1
+LEGEND_COLORS	#E63946	#1D3557
+LEGEND_LABELS	Proteobacteria	Firmicutes
+DATA
+E_coli	#E63946	Proteobacteria
+Salmonella	#E63946	Proteobacteria
+Bacillus	#1D3557	Firmicutes
+Staphylococcus	#1D3557	Firmicutes

@@ -1,0 +1,10 @@
+DATASET_SIMPLEBAR
+SEPARATOR TAB
+DATASET_LABEL	Relative_Abundance_(%)
+COLOR	#2A9D8F
+WIDTH	150
+DATA
+E_coli	42.5
+Salmonella	18.0
+Bacillus	27.5
+Staphylococcus	12.0
