@@ -11,6 +11,7 @@ When a user asks about core bioinformatics theory (transcription, translation, c
 ## Biopython 1.88
 
 - **GC content:** Use `from Bio.SeqUtils import gc_fraction` and multiply by 100 for percent. Do not import `gc` — it does not exist in Biopython 1.88's `Bio.SeqUtils`.
+- **Melting temperature (`Tm_NN`):** Import from `Bio.SeqUtils.MeltingTemp` (`from Bio.SeqUtils.MeltingTemp import Tm_NN`).
 
 ## Python / Biopython usage
 
@@ -19,3 +20,4 @@ When a user asks about core bioinformatics theory (transcription, translation, c
 - **Python is case-sensitive:** `my_seq1` ≠ `myseq1` — mismatched casing raises `NameError`.
 - **Don't run shell commands inside the Python REPL:** `python3 align_test.py` and `python -c "..."` are `SyntaxError` inside `python`/REPL; run them at the OS prompt (`cmd`/PowerShell).
 - **f-strings and tuple formatting:** Put `{value:.2f}` inside an f-string (`f"..."`), never as a bare `{...}` outside quotes (`SyntaxError`). Format each item of a tuple individually (e.g. `", ".join(f"{p:.2f}%" for p in percent)`), not the whole tuple (`TypeError: unsupported format string passed to tuple.__format__`).
+- **Prefer explicit step-by-step code over compressed loops:** When writing or explaining learning code, use explicit step-by-step variables rather than compressed `dict` + `for`-loop patterns unless the user asks for a loop.
